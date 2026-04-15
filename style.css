@@ -1,0 +1,17 @@
+/* Transisi Halaman */
+.section { display: none; animation: slideUp 0.3s ease-out; }
+.section.active { display: block; }
+
+@keyframes slideUp { 
+    from { opacity: 0; transform: translateY(15px); } 
+    to { opacity: 1; transform: translateY(0); } 
+}
+
+/* Sembunyikan Scrollbar */
+.no-scrollbar::-webkit-scrollbar, .hide-scroll::-webkit-scrollbar { display: none; }
+.no-scrollbar, .hide-scroll { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Kustomisasi Tampilan Google Translate agar lebih menyatu dengan desain */
+.goog-te-gadget { font-family: inherit !important; color: #64748b !important; }
+.goog-te-combo { border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px; outline: none; font-weight: bold; width: 100%; color: #0ea5e9;}
+div#goog-gt-tt { display:none !important; } /* Sembunyikan popup hover google asli */

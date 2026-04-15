@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NyiurGo | Smart Tourism</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { primary: '#0ea5e9', secondary: '#f59e0b', accent: '#10b981' }
+                }
+            }
+        }
+    </script>
+    
+    <script src="script.js" defer></script>
+    <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" defer></script>
+</head>
+<body class="bg-slate-50 font-sans text-slate-800 pb-24 no-scrollbar">
+
+    <header class="bg-white shadow-sm sticky top-0 z-40">
+        <div class="px-5 py-4 flex justify-between items-center max-w-md mx-auto">
+            <h1 class="text-2xl font-bold text-primary">🌴 Nyiur<span class="text-secondary">Go</span></h1>
+            <i class="fas fa-user-circle text-xl text-slate-400"></i>
+        </div>
+    </header>
+
+    <main class="max-w-md mx-auto relative min-h-screen">
+        
+        <div id="home" class="section active px-5 py-6">
+            <h2 class="text-4xl font-extrabold text-slate-800 mb-2 leading-tight tracking-tight">Welcome to <br><span class="text-primary">Manado</span></h2>
+            
+            <div class="relative mt-6 mb-8 shadow-sm">
+                <i class="fas fa-search absolute left-4 top-1/2 transform -translate-y-1/2 text-slate-400"></i>
+                <input id="searchInput" onkeyup="searchDestination()" type="text" placeholder="Where do you want to go?" class="w-full bg-white border border-slate-200 rounded-2xl py-4 pl-12 pr-4 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+            </div>
+
+            <div class="mb-4">
+                <h3 class="font-bold text-xl mb-4 text-slate-800">Our Recommendations</h3>
+                <div class="flex gap-4 overflow-x-auto hide-scroll pb-4">
+                    <div onclick="openDetail('bunaken')" class="dest-card min-w-[150px] bg-white rounded-2xl shadow-sm overflow-hidden cursor-pointer hover:scale-105 transition-transform">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Bunaken_Island.jpg/800px-Bunaken_Island.jpg" class="h-32 w-full object-cover">
+                        <div class="p-3"><p class="dest-title font-bold text-sm">Bunaken Marine Park</p></div>
+                    </div>
+                    <div onclick="openDetail('siladen')" class="dest-card min-w-[150px] bg-white rounded-2xl shadow-sm overflow-hidden cursor-pointer hover:scale-105 transition-transform">
+                        <img src="https://images.unsplash.com/photo-1626202133282-f75a27e76ee7?w=300" class="h-32 w-full object-cover">
+                        <div class="p-3"><p class="dest-title font-bold text-sm">Siladen Island</p></div>
+                    </div>
+                    <div onclick="openDetail('lokon')" class="dest-card min-w-[150px] bg-white rounded-2xl shadow-sm overflow-hidden cursor-pointer hover:scale-105 transition-transform">
+                        <img src="https://images.unsplash.com/photo-1589182373726-e4f658ab50f0?w=300" class="h-32 w-full object-cover">
+                        <div class="p-3"><p class="dest-title font-bold text-sm">Mount Lokon</p></div>
+                    </div>
+                    <div onclick="openDetail('linow')" class="dest-card min-w-[150px] bg-white rounded-2xl shadow-sm overflow-hidden cursor-pointer hover:scale-105 transition-transform">
+                        <img src="https://images.unsplash.com/photo-1542640244-7e672d6cb466?w=300" class="h-32 w-full object-cover">
+                        <div class="p-3"><p class="dest-title font-bold text-sm">Lake Linow</p></div>
+                    </div>
+                    <div onclick="openDetail('moraya')" class="dest-card min-w-[150px] bg-white rounded-2xl shadow-sm overflow-hidden cursor-pointer hover:scale-105 transition-transform">
+                        <img src="https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?w=300" class="h-32 w-full object-cover">
+                        <div class="p-3"><p class="dest-title font-bold text-sm">Moraya Fortress</p></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="culture" class="section px-5 py-6">
+            <h2 class="text-3xl font-bold mb-6 text-slate-800">Culture</h2>
+            
+            <div class="flex gap-2 overflow-x-auto hide-scroll mb-6">
+                <button onclick="filterCulture('all', this)" class="culture-btn bg-primary text-white px-5 py-2 rounded-full text-xs font-bold transition">All</button>
+                <button onclick="filterCulture('dance', this)" class="culture-btn bg-white border border-slate-200 text-slate-500 px-5 py-2 rounded-full text-xs font-bold transition">Dance</button>
+                <button onclick="filterCulture('music', this)" class="culture-btn bg-white border border-slate-200 text-slate-500 px-5 py-2 rounded-full text-xs font-bold transition">Music Instrument</button>
+            </div>
+
+            <div class="space-y-5">
+                <div class="culture-card bg-white rounded-3xl shadow-sm overflow-hidden border border-slate-100" data-kategori="dance">
+                    <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=600" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <h3 class="font-bold text-xl">Kabasaran Dance</h3>
+                        <p class="text-sm text-slate-500 mt-2 line-clamp-2">Traditional Minahasan war dance featuring distinctive red garments and spirited movements.</p>
+                        <button class="text-primary font-bold text-sm mt-4">Read More <i class="fas fa-arrow-right ml-1"></i></button>
+                    </div>
+                </div>
+                <div class="culture-card bg-white rounded-3xl shadow-sm overflow-hidden border border-slate-100" data-kategori="dance">
+                    <img src="https://images.unsplash.com/photo-1533613220915-609f661a6fe1?w=600" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <h3 class="font-bold text-xl">Maengket Dance</h3>
+                        <p class="text-sm text-slate-500 mt-2 line-clamp-2">A traditional dance often performed to celebrate an abundant rice harvest and express gratitude.</p>
+                        <button class="text-primary font-bold text-sm mt-4">Read More <i class="fas fa-arrow-right ml-1"></i></button>
+                    </div>
+                </div>
+                <div class="culture-card bg-white rounded-3xl shadow-sm overflow-hidden border border-slate-100" data-kategori="music">
+                    <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=600" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <h3 class="font-bold text-xl">Kolintang Instrument</h3>
+                        <p class="text-sm text-slate-500 mt-2 line-clamp-2">A melodic percussion instrument made from local native Minahasan wood.</p>
+                        <button class="text-primary font-bold text-sm mt-4">Read More <i class="fas fa-arrow-right ml-1"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="market" class="section px-5 py-6">
+            <h2 class="text-3xl font-bold mb-6 text-slate-800">Local Market</h2>
+            
+            <h3 class="font-bold text-xl mb-4 text-slate-800">Nearby Culinary</h3>
+            <div class="space-y-4 mb-8">
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 flex gap-4">
+                    <div class="w-20 h-20 bg-orange-50 rounded-xl flex items-center justify-center text-4xl shrink-0">🍲</div>
+                    <div class="flex-1">
+                        <h4 class="font-bold text-md">Tinutuan (Manado Porridge)</h4>
+                        <p class="text-[11px] text-slate-500 mt-1">A healthy local dish rich in fresh vegetables.</p>
+                        <a href="https://wa.me/628123456789?text=Hello, I would like to order Tinutuan" target="_blank" class="inline-flex items-center gap-2 bg-accent text-white text-[10px] font-bold px-3 py-1.5 rounded-lg mt-2">
+                            <i class="fab fa-whatsapp text-sm"></i> Order via WA
+                        </a>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 flex gap-4">
+                    <div class="w-20 h-20 bg-blue-50 rounded-xl flex items-center justify-center text-4xl shrink-0">🐟</div>
+                    <div class="flex-1">
+                        <h4 class="font-bold text-md">Cakalang Fufu</h4>
+                        <p class="text-[11px] text-slate-500 mt-1">Cured and smoked skipjack tuna with authentic flavor.</p>
+                        <a href="https://wa.me/628123456789?text=Hello, I would like to order Cakalang Fufu" target="_blank" class="inline-flex items-center gap-2 bg-accent text-white text-[10px] font-bold px-3 py-1.5 rounded-lg mt-2">
+                            <i class="fab fa-whatsapp text-sm"></i> Order via WA
+                        </a>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 flex gap-4">
+                    <div class="w-20 h-20 bg-red-50 rounded-xl flex items-center justify-center text-4xl shrink-0">🍗</div>
+                    <div class="flex-1">
+                        <h4 class="font-bold text-md">Ayam Woku</h4>
+                        <p class="text-[11px] text-slate-500 mt-1">Spicy chicken cooked with rich local spices and herbs.</p>
+                        <a href="https://wa.me/628123456789?text=Hello, I would like to order Ayam Woku" class="inline-flex items-center gap-2 bg-accent text-white text-[10px] font-bold px-3 py-1.5 rounded-lg mt-2">
+                            <i class="fab fa-whatsapp text-sm"></i> Order via WA
+                        </a>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 flex gap-4">
+                    <div class="w-20 h-20 bg-red-100 rounded-xl flex items-center justify-center text-4xl shrink-0">🌶️</div>
+                    <div class="flex-1">
+                        <h4 class="font-bold text-md">Rica-rica</h4>
+                        <p class="text-[11px] text-slate-500 mt-1">A famous Manadonese fiery and spicy meat dish.</p>
+                        <a href="https://wa.me/628123456789?text=Hello, I would like to order Rica-rica" class="inline-flex items-center gap-2 bg-accent text-white text-[10px] font-bold px-3 py-1.5 rounded-lg mt-2">
+                            <i class="fab fa-whatsapp text-sm"></i> Order via WA
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="font-bold text-xl mb-4 text-slate-800">Souvenirs</h3>
+            <div class="space-y-4">
+                <a href="https://www.google.com/maps/search/Toko+Manado+Souvenir/" target="_blank" class="block bg-white rounded-2xl p-4 shadow-sm border border-slate-100">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h4 class="font-bold text-md text-slate-800">Toko Manado Souvenir</h4>
+                            <p class="text-sm font-bold text-secondary mt-1">4.5 ⭐ <span class="text-slate-400 font-normal text-xs">(739 reviews)</span></p>
+                            <p class="text-xs text-slate-500 mt-1"><i class="fas fa-map-marker-alt text-red-500"></i> Jl. B.W. Lapian No. 25</p>
+                            <p class="text-xs font-bold text-accent mt-1">Open <span class="font-normal text-slate-500">· Closes at 22:00</span></p>
+                        </div>
+                        <div class="bg-blue-50 w-10 h-10 rounded-full flex items-center justify-center text-primary"><i class="fas fa-location-arrow"></i></div>
+                    </div>
+                </a>
+                <a href="https://www.google.com/maps/search/Miens+Souvenir+Manado/" target="_blank" class="block bg-white rounded-2xl p-4 shadow-sm border border-slate-100">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h4 class="font-bold text-md text-slate-800">Miens Souvenir</h4>
+                            <p class="text-sm font-bold text-secondary mt-1">4.6 ⭐ <span class="text-slate-400 font-normal text-xs">(441 reviews)</span></p>
+                            <p class="text-xs text-slate-500 mt-1"><i class="fas fa-map-marker-alt text-red-500"></i> Ruko Miens Market, Jl. B.W. Lapian</p>
+                            <p class="text-xs font-bold text-accent mt-1">Open <span class="font-normal text-slate-500">· Closes at 23:00</span></p>
+                        </div>
+                        <div class="bg-blue-50 w-10 h-10 rounded-full flex items-center justify-center text-primary"><i class="fas fa-location-arrow"></i></div>
+                    </div>
+                </a>
+                <a href="https://www.google.com/maps/search/Kawanua+UD+Manado/" target="_blank" class="block bg-white rounded-2xl p-4 shadow-sm border border-slate-100">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h4 class="font-bold text-md text-slate-800">Kawanua UD</h4>
+                            <p class="text-sm font-bold text-secondary mt-1">4.4 ⭐ <span class="text-slate-400 font-normal text-xs">(563 reviews)</span></p>
+                            <p class="text-xs text-slate-500 mt-1"><i class="fas fa-map-marker-alt text-red-500"></i> Jl. B.W. Lapian No. 33</p>
+                            <p class="text-xs font-bold text-accent mt-1">Open <span class="font-normal text-slate-500">· Closes at 21:00</span></p>
+                        </div>
+                        <div class="bg-blue-50 w-10 h-10 rounded-full flex items-center justify-center text-primary"><i class="fas fa-location-arrow"></i></div>
+                    </div>
+                </a>
+                <a href="https://www.google.com/maps/search/?api=1&query=Grand+Merciful+Building+Manado" target="_blank" class="block bg-white rounded-2xl p-4 shadow-sm border border-slate-100 hover:border-primary transition">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h4 class="font-bold text-md text-slate-800">Grand Merciful Building</h4>
+                            <p class="text-sm font-bold text-secondary mt-1">4.2 ⭐ <span class="text-slate-400 font-normal text-xs">(2k reviews)</span></p>
+                            <p class="text-xs text-slate-500 mt-1"><i class="fas fa-map-marker-alt text-red-500"></i> Kota Manado, Sulawesi Utara</p>
+                            <p class="text-xs font-bold text-accent mt-1">Open 24 hours</p>
+                        </div>
+                        <div class="bg-blue-50 w-10 h-10 rounded-full flex items-center justify-center text-primary shrink-0"><i class="fas fa-location-arrow"></i></div>
+                    </div>
+                </a>
+
+                <a href="https://www.google.com/maps/search/?api=1&query=Toko+Oleh+Oleh+Om+Toar+Manado" target="_blank" class="block bg-white rounded-2xl p-4 shadow-sm border border-slate-100 hover:border-primary transition">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h4 class="font-bold text-md text-slate-800">Toko Oleh Oleh Om Toar</h4>
+                            <p class="text-sm font-bold text-secondary mt-1">5.0 ⭐ <span class="text-slate-400 font-normal text-xs">(65 reviews)</span></p>
+                            <p class="text-xs text-slate-500 mt-1"><i class="fas fa-map-marker-alt text-red-500"></i> Jl. A.A. Maramis</p>
+                            <p class="text-xs font-bold text-accent mt-1">Open <span class="font-normal text-slate-500">· Closes at 22:00</span></p>
+                        </div>
+                        <div class="bg-blue-50 w-10 h-10 rounded-full flex items-center justify-center text-primary shrink-0"><i class="fas fa-location-arrow"></i></div>
+                    </div>
+                </a>
+
+                <a href="https://www.google.com/maps/search/?api=1&query=Christine+Klappertaart+Tikala+Manado" target="_blank" class="block bg-white rounded-2xl p-4 shadow-sm border border-slate-100 hover:border-primary transition">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h4 class="font-bold text-md text-slate-800">Christine Klappertaart</h4>
+                            <p class="text-sm font-bold text-secondary mt-1">4.7 ⭐ <span class="text-slate-400 font-normal text-xs">(232 reviews)</span></p>
+                            <p class="text-xs text-slate-500 mt-1"><i class="fas fa-map-marker-alt text-red-500"></i> Jl. B.W. Lapian No. 32A, Tikala</p>
+                            <p class="text-xs font-bold text-accent mt-1">Open <span class="font-normal text-slate-500">· Closes at 21:00</span></p>
+                        </div>
+                        <div class="bg-blue-50 w-10 h-10 rounded-full flex items-center justify-center text-primary shrink-0"><i class="fas fa-location-arrow"></i></div>
+                    </div>
+                </a>
+
+                <a href="https://www.google.com/maps/search/?api=1&query=Oleh+oleh+khas+Manado+Oma+Yuli" target="_blank" class="block bg-white rounded-2xl p-4 shadow-sm border border-slate-100 hover:border-primary transition">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h4 class="font-bold text-md text-slate-800">Oleh-oleh Oma Yuli</h4>
+                            <p class="text-sm font-bold text-secondary mt-1">4.6 ⭐ <span class="text-slate-400 font-normal text-xs">(228 reviews)</span></p>
+                            <p class="text-xs text-slate-500 mt-1"><i class="fas fa-map-marker-alt text-red-500"></i> Near Sam Ratulangi Airport</p>
+                            <p class="text-xs font-bold text-accent mt-1">Open <span class="font-normal text-slate-500">· Closes at 22:00</span></p>
+                        </div>
+                        <div class="bg-blue-50 w-10 h-10 rounded-full flex items-center justify-center text-primary shrink-0"><i class="fas fa-location-arrow"></i></div>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <div id="translate" class="section px-5 py-6">
+            <h2 class="text-3xl font-bold mb-2 text-slate-800">Translate</h2>
+            <p class="text-sm text-slate-500 mb-6">Use the Google Translate widget below to translate this entire app, or learn basic local phrases.</p>
+            
+            <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 mb-8">
+                <h3 class="font-bold text-sm text-slate-400 uppercase tracking-widest mb-3">Live Page Translation</h3>
+                <div id="google_translate_element"></div>
+            </div>
+
+            <h3 class="font-bold text-xl mb-4 text-slate-800">Manadonese Phrases</h3>
+            <div class="space-y-3">
+                <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-50">
+                    <p class="text-xs text-slate-400 font-bold uppercase mb-1">How are you?</p>
+                    <p class="text-lg font-bold text-primary">Apa kabar ngoni?</p>
+                </div>
+                <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-50">
+                    <p class="text-xs text-slate-400 font-bold uppercase mb-1">Thank you</p>
+                    <p class="text-lg font-bold text-primary">Makase banyak</p>
+                </div>
+                <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-50">
+                    <p class="text-xs text-slate-400 font-bold uppercase mb-1">How much is this?</p>
+                    <p class="text-lg font-bold text-primary">Brapa depe harga?</p>
+                </div>
+                <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-50">
+                    <p class="text-xs text-slate-400 font-bold uppercase mb-1">Where are you going?</p>
+                    <p class="text-lg font-bold text-primary">Mo pigi kamana?</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="detail-page" class="section absolute top-0 left-0 w-full min-h-screen bg-white z-50 pb-20">
+            <button onclick="closeDetail()" class="absolute top-4 left-4 bg-white/80 backdrop-blur-md w-12 h-12 rounded-full flex items-center justify-center shadow-lg z-10 text-slate-800 transition">
+                <i class="fas fa-arrow-left text-xl"></i>
+            </button>
+            <img id="dt-foto" src="" class="w-full h-80 object-cover rounded-b-[40px] shadow-sm">
+            <div class="px-6 py-6 bg-white">
+                <h2 id="dt-nama" class="text-3xl font-extrabold text-slate-800 mb-2 leading-tight">Place Name</h2>
+                <p id="dt-rating" class="text-secondary font-bold text-lg mb-6">⭐ 0.0</p>
+                <h3 class="font-bold text-xl mb-2">Description</h3>
+                <p id="dt-desk" class="text-slate-600 mb-8 leading-relaxed">Description goes here...</p>
+                
+                <a id="dt-rute" href="#" target="_blank" class="flex w-full bg-slate-800 text-white font-bold py-4 rounded-xl shadow-xl hover:bg-black transition items-center justify-center gap-3 text-lg">
+                    <i class="fas fa-map-marked-alt"></i> Route (Open in Maps)
+                </a>
+            </div>
+        </div>
+
+    </main>
+
+    <nav class="bg-white border-t border-slate-100 fixed bottom-0 w-full z-50 shadow-[0_-10px_40px_rgba(0,0,0,0.05)]">
+        <div class="max-w-md mx-auto flex justify-around items-center h-20">
+            <button onclick="switchTab('home')" id="nav-home" class="nav-btn text-primary flex flex-col items-center">
+                <i class="fas fa-home text-2xl"></i>
+                <span class="text-[10px] font-bold mt-1">Home</span>
+            </button>
+            <button onclick="switchTab('culture')" id="nav-culture" class="nav-btn text-slate-400 flex flex-col items-center">
+                <i class="fas fa-masks-theater text-2xl"></i>
+                <span class="text-[10px] font-bold mt-1">Culture</span>
+            </button>
+            <button onclick="switchTab('market')" id="nav-market" class="nav-btn text-slate-400 flex flex-col items-center">
+                <i class="fas fa-store text-2xl"></i>
+                <span class="text-[10px] font-bold mt-1">Market</span>
+            </button>
+            <button onclick="switchTab('translate')" id="nav-translate" class="nav-btn text-slate-400 flex flex-col items-center">
+                <i class="fas fa-language text-2xl"></i>
+                <span class="text-[10px] font-bold mt-1">Translate</span>
+            </button>
+        </div>
+    </nav>
+
+</body>
+</html>
